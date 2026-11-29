@@ -2,6 +2,7 @@ package com.plusultra.core;
 
 import com.plusultra.PlusUltra;
 import com.plusultra.agency.AgencyData;
+import com.plusultra.command.CostumeCommand;
 import com.plusultra.command.ModCommands;
 import com.plusultra.config.PUConfig;
 import com.plusultra.item.HeroCostume;
@@ -28,6 +29,7 @@ public final class ServerEvents {
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
         ModCommands.register(event.getDispatcher());
+        CostumeCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent

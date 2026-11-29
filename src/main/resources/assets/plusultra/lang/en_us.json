@@ -98,5 +98,22 @@
   "entity.plusultra.nomu": "Nomu",
   "entity.plusultra.hero_killer": "Hero Killer",
   "entity.plusultra.blue_flame": "Blue Flame",
-  "entity.plusultra.thug": "Alliance Thug"
+  "entity.plusultra.thug": "Alliance Thug",
+  "item.plusultra.costume_mask": "Costume Mask",
+  "item.plusultra.costume_chest": "Costume Chestplate",
+  "item.plusultra.costume_leggings": "Costume Leggings",
+  "item.plusultra.costume_boots": "Costume Boots",
+  "itemGroup.plusultra.costumes": "Plus Ultra Costumes",
+  "entity.plusultra.deku": "Deku",
+  "entity.plusultra.bakugo": "Bakugo",
+  "entity.plusultra.todoroki": "Todoroki",
+  "entity.plusultra.ochaco": "Ochaco",
+  "entity.plusultra.all_might": "All Might",
+  "entity.plusultra.all_for_one": "All For One",
+  "item.plusultra.deku_spawn_egg": "Deku Spawn Egg",
+  "item.plusultra.bakugo_spawn_egg": "Bakugo Spawn Egg",
+  "item.plusultra.todoroki_spawn_egg": "Todoroki Spawn Egg",
+  "item.plusultra.ochaco_spawn_egg": "Ochaco Spawn Egg",
+  "item.plusultra.all_might_spawn_egg": "All Might Spawn Egg",
+  "item.plusultra.all_for_one_spawn_egg": "All For One Spawn Egg"
 }

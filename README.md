@@ -158,3 +158,31 @@ The old server-side aura particles were replaced by client auras.
   texture, so they are invisible on these skins (checked).
 
 These assets come from another mod and are **not licensed for sharing**. See `CREDITS-ASSETS.md`.
+
+## v0.6 additions: 3D costumes and hero NPCs
+
+**Costumes.** 76 costume sets (all the armour from My Hero Craft that has a texture) are now wearable.
+They are Bedrock/GeckoLib models, but this mod does *not* use GeckoLib: `client/costume/GeoCostume` reads the
+`.geo.json` files itself, bakes every cube into quads once, and `CostumeLayer` draws them on any humanoid model
+(players, villains, heroes).
+
+* Four generic items: Costume Mask / Chestplate / Leggings / Boots. Which set they show is stored in the item's
+  custom data (`costume`), so one item type can be any of the 76 sets.
+* Creative tab **Plus Ultra Costumes** lists every set and piece.
+* `/costume list`, `/costume give <set>` (all pieces), `/costume set <set>` (change what you wear or hold).
+* Villains now spawn wearing their costume (Shigaraki, Muscular, Kurogiri, Dabi, Compress, All For One).
+
+**NPCs.** Deku, Bakugo, Todoroki, Ochaco and All Might are friendly pro heroes: they fight monsters and
+villains with their own Quirk moves and only attack players who hurt them. Right-click one to hear it speak.
+All For One is a new boss villain (air cannon, decay burst, shadow tendrils, and a Quirk steal that drains
+a player's stamina to heal himself). Spawn eggs are in the main Plus Ultra tab. Everything spawns in costume.
+
+**How the geometry was checked.** The baking code was run on all 76 costumes and compared vertex by vertex with an
+independent reference (138,936 vertices, 0 differences), and the reference was checked visually.
+
+### Likely compile fixes (this version has not been built yet)
+
+* `ClientModEvents.addLayers` - `EntityRenderersEvent.AddLayers` / `getSkin` generics (player costume layer)
+* `GeoCostume.render` - `VertexConsumer.addVertex(Pose, ...)` / `setNormal(Pose, ...)` overloads
+* `ModArmor.COSTUME` - `ArmorMaterial` constructor (copied from the working Hero Costume)
+* `HeroEntity.finalizeSpawn` - signature

@@ -34,5 +34,22 @@ public final class ModArmor {
                     0.5f,
                     0.0f));
 
+    /** Costume pieces: same protection as the Hero Costume, but a fully transparent vanilla layer, because the 3D model is drawn by CostumeLayer. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> COSTUME = MATERIALS.register("costume",
+            () -> new ArmorMaterial(
+                    Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+                        m.put(ArmorItem.Type.BOOTS, 2);
+                        m.put(ArmorItem.Type.LEGGINGS, 5);
+                        m.put(ArmorItem.Type.CHESTPLATE, 6);
+                        m.put(ArmorItem.Type.HELMET, 2);
+                        m.put(ArmorItem.Type.BODY, 5);
+                    }),
+                    12,
+                    SoundEvents.ARMOR_EQUIP_LEATHER,
+                    () -> Ingredient.of(Items.LEATHER),
+                    List.of(new ArmorMaterial.Layer(PlusUltra.id("costume_blank"))),
+                    0.5f,
+                    0.0f));
+
     private ModArmor() {}
 }

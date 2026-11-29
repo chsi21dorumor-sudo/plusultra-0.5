@@ -11,6 +11,9 @@ listed below, or get permission from the original authors.
 |---|---|---|
 | 27 ability sound effects | `assets/plusultra/sounds/*.ogg`, `sounds.json` | `assets/mhc/sounds/` |
 | 42 ability icons + fusion + swap icon | `assets/plusultra/textures/gui/ability/*.png` | `assets/mhc/textures/gui/icon/kosei_*.png` |
+| 76 costume 3D models + 65 costume textures | `assets/plusultra/costume/*.geo.json`, `assets/plusultra/textures/costume/*.png`, `costume/sets.json` | `assets/mhc/geo/costume_*.geo.json`, `assets/mhc/textures/armor/` |
+| 4 costume item icons | `assets/plusultra/textures/item/costume_*.png` | `assets/mhc/textures/item/costume_bakugo_ver1_*.png` |
+| 5 hero skins + All For One skin | `assets/plusultra/textures/entity/hero_*.png`, `all_for_one.png` | `assets/mhc/textures/student/`, `pro/`, `villan/` |
 | 5 villain skins | `assets/plusultra/textures/entity/{villain,blue_flame,nomu,hero_killer,thug}.png` | `assets/mhc/textures/villan/` (`rengo_shigaraki`, `rengo_dabi`, `rengo_muscular`, `rengo_kurogiri`, `rengo_compress`) |
 
 ## To make the build shareable again

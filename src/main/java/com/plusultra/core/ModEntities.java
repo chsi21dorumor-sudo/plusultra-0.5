@@ -1,6 +1,7 @@
 package com.plusultra.core;
 
 import com.plusultra.PlusUltra;
+import com.plusultra.entity.HeroEntity;
 import com.plusultra.entity.VillainEntity;
 import com.plusultra.entity.VillainEntity.Kind;
 import net.minecraft.core.registries.Registries;
@@ -49,6 +50,24 @@ public final class ModEntities {
                             MobCategory.MONSTER)
                     .sized(0.6f, 1.9f).clientTrackingRange(10).build("thug"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<VillainEntity>> ALL_FOR_ONE = ENTITIES.register(
+            "all_for_one",
+            () -> EntityType.Builder.<VillainEntity>of((t, l) -> new VillainEntity(t, l, Kind.ALL_FOR_ONE),
+                            MobCategory.MONSTER)
+                    .sized(0.7f, 2.1f).clientTrackingRange(10).build("all_for_one"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<HeroEntity>> DEKU = hero("deku", HeroEntity.Kind.DEKU, 1.95f);
+    public static final DeferredHolder<EntityType<?>, EntityType<HeroEntity>> BAKUGO = hero("bakugo", HeroEntity.Kind.BAKUGO, 1.95f);
+    public static final DeferredHolder<EntityType<?>, EntityType<HeroEntity>> TODOROKI = hero("todoroki", HeroEntity.Kind.TODOROKI, 1.95f);
+    public static final DeferredHolder<EntityType<?>, EntityType<HeroEntity>> OCHACO = hero("ochaco", HeroEntity.Kind.OCHACO, 1.9f);
+    public static final DeferredHolder<EntityType<?>, EntityType<HeroEntity>> ALL_MIGHT = hero("all_might", HeroEntity.Kind.ALL_MIGHT, 2.2f);
+
+    private static DeferredHolder<EntityType<?>, EntityType<HeroEntity>> hero(String name, HeroEntity.Kind kind, float height) {
+        return ENTITIES.register(name,
+                () -> EntityType.Builder.<HeroEntity>of((t, l) -> new HeroEntity(t, l, kind), MobCategory.CREATURE)
+                        .sized(0.6f, height).clientTrackingRange(10).build(name));
+    }
+
     /** One of the four boss kinds, for villain missions and the final raid wave. */
     public static EntityType<VillainEntity> randomBoss(RandomSource rng) {
         return switch (rng.nextInt(4)) {
@@ -75,6 +94,12 @@ public final class ModEntities {
         event.put(HERO_KILLER.get(), VillainEntity.createAttributes(Kind.HERO_KILLER).build());
         event.put(BLUE_FLAME.get(), VillainEntity.createAttributes(Kind.BLUE_FLAME).build());
         event.put(THUG.get(), VillainEntity.createAttributes(Kind.THUG).build());
+        event.put(ALL_FOR_ONE.get(), VillainEntity.createAttributes(Kind.ALL_FOR_ONE).build());
+        event.put(DEKU.get(), HeroEntity.createAttributes(HeroEntity.Kind.DEKU).build());
+        event.put(BAKUGO.get(), HeroEntity.createAttributes(HeroEntity.Kind.BAKUGO).build());
+        event.put(TODOROKI.get(), HeroEntity.createAttributes(HeroEntity.Kind.TODOROKI).build());
+        event.put(OCHACO.get(), HeroEntity.createAttributes(HeroEntity.Kind.OCHACO).build());
+        event.put(ALL_MIGHT.get(), HeroEntity.createAttributes(HeroEntity.Kind.ALL_MIGHT).build());
     }
 
     private ModEntities() {}

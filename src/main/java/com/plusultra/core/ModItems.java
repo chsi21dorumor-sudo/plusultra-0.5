@@ -1,6 +1,7 @@
 package com.plusultra.core;
 
 import com.plusultra.PlusUltra;
+import com.plusultra.costume.CostumeItem;
 import com.plusultra.item.FusionCatalystItem;
 import com.plusultra.item.GrapplingHookItem;
 import com.plusultra.item.StaminaPotionItem;
@@ -82,6 +83,34 @@ public final class ModItems {
 
     public static final DeferredItem<DeferredSpawnEggItem> THUG_SPAWN_EGG = ITEMS.register("thug_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.THUG, 0x555560, 0x8B5A2B, new Item.Properties()));
+
+    // ---- costume pieces (the set is chosen with /costume or taken from the creative tab) ----
+    public static final DeferredItem<CostumeItem> COSTUME_MASK = ITEMS.register("costume_mask",
+            () -> new CostumeItem(ModArmor.COSTUME, ArmorItem.Type.HELMET,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.HELMET.getDurability(30))));
+    public static final DeferredItem<CostumeItem> COSTUME_CHEST = ITEMS.register("costume_chest",
+            () -> new CostumeItem(ModArmor.COSTUME, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.CHESTPLATE.getDurability(30))));
+    public static final DeferredItem<CostumeItem> COSTUME_LEGGINGS = ITEMS.register("costume_leggings",
+            () -> new CostumeItem(ModArmor.COSTUME, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.LEGGINGS.getDurability(30))));
+    public static final DeferredItem<CostumeItem> COSTUME_BOOTS = ITEMS.register("costume_boots",
+            () -> new CostumeItem(ModArmor.COSTUME, ArmorItem.Type.BOOTS,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.BOOTS.getDurability(30))));
+
+    // ---- NPC spawn eggs ----
+    public static final DeferredItem<DeferredSpawnEggItem> ALL_FOR_ONE_SPAWN_EGG = ITEMS.register("all_for_one_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.ALL_FOR_ONE, 0x1A1A1A, 0x8E44AD, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> DEKU_SPAWN_EGG = ITEMS.register("deku_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.DEKU, 0x2E7D32, 0xE63946, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> BAKUGO_SPAWN_EGG = ITEMS.register("bakugo_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.BAKUGO, 0xFF8C1A, 0x222222, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> TODOROKI_SPAWN_EGG = ITEMS.register("todoroki_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.TODOROKI, 0xF2F2F2, 0xC0392B, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> OCHACO_SPAWN_EGG = ITEMS.register("ochaco_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.OCHACO, 0xFFB6C1, 0x7FDBFF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> ALL_MIGHT_SPAWN_EGG = ITEMS.register("all_might_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.ALL_MIGHT, 0xFFD700, 0x1F4E9C, new Item.Properties()));
 
     private ModItems() {}
 }

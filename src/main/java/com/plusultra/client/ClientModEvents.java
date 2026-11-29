@@ -2,10 +2,14 @@ package com.plusultra.client;
 
 import com.plusultra.PlusUltra;
 import com.plusultra.client.anim.FxSprites;
+import com.plusultra.client.costume.CostumeLayer;
 import com.plusultra.core.ModEntities;
+import com.plusultra.entity.HeroEntity;
 import com.plusultra.core.ModParticles;
 import com.plusultra.entity.VillainEntity.Kind;
 import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -53,6 +57,21 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModEntities.HERO_KILLER.get(), c -> new VillainRenderer(c, Kind.HERO_KILLER));
         event.registerEntityRenderer(ModEntities.BLUE_FLAME.get(), c -> new VillainRenderer(c, Kind.BLUE_FLAME));
         event.registerEntityRenderer(ModEntities.THUG.get(), c -> new VillainRenderer(c, Kind.THUG));
+        event.registerEntityRenderer(ModEntities.ALL_FOR_ONE.get(), c -> new VillainRenderer(c, Kind.ALL_FOR_ONE));
+        event.registerEntityRenderer(ModEntities.DEKU.get(), c -> new HeroRenderer(c, HeroEntity.Kind.DEKU));
+        event.registerEntityRenderer(ModEntities.BAKUGO.get(), c -> new HeroRenderer(c, HeroEntity.Kind.BAKUGO));
+        event.registerEntityRenderer(ModEntities.TODOROKI.get(), c -> new HeroRenderer(c, HeroEntity.Kind.TODOROKI));
+        event.registerEntityRenderer(ModEntities.OCHACO.get(), c -> new HeroRenderer(c, HeroEntity.Kind.OCHACO));
+        event.registerEntityRenderer(ModEntities.ALL_MIGHT.get(), c -> new HeroRenderer(c, HeroEntity.Kind.ALL_MIGHT));
+    }
+
+    /** Lets players wear costumes too. */
+    @SubscribeEvent
+    public static void addLayers(EntityRenderersEvent.AddLayers event) {
+        for (PlayerSkin.Model skin : event.getSkins()) {
+            PlayerRenderer renderer = event.getSkin(skin);
+            if (renderer != null) renderer.addLayer(new CostumeLayer<>(renderer));
+        }
     }
 
     @SubscribeEvent

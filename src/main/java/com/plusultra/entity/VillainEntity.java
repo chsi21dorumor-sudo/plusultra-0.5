@@ -1,6 +1,9 @@
 package com.plusultra.entity;
 
+import com.plusultra.costume.Costumes;
 import com.plusultra.quirk.Fx;
+import com.plusultra.quirk.FxType;
+import com.plusultra.quirk.PlayerData;
 import com.plusultra.quirk.Scheduler;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,6 +17,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -45,7 +52,8 @@ public class VillainEntity extends Monster {
         NOMU("nomu",               true,  1.35f, 300, 11, 0.26, 8, 0.9, 70, BossEvent.BossBarColor.WHITE),
         HERO_KILLER("hero_killer", true,  1.00f, 150, 9,  0.36, 2, 0.4, 50, BossEvent.BossBarColor.PINK),
         BLUE_FLAME("blue_flame",   true,  1.05f, 170, 8,  0.30, 4, 0.5, 55, BossEvent.BossBarColor.BLUE),
-        THUG("thug",               false, 0.95f, 40,  5,  0.30, 1, 0.0, 8,  BossEvent.BossBarColor.WHITE);
+        THUG("thug",               false, 0.95f, 40,  5,  0.30, 1, 0.0, 8,  BossEvent.BossBarColor.WHITE),
+        ALL_FOR_ONE("all_for_one", true,  1.10f, 400, 12, 0.30, 10, 1.0, 120, BossEvent.BossBarColor.PURPLE);
 
         public final String texture;
         public final boolean boss;
@@ -129,6 +137,7 @@ public class VillainEntity extends Monster {
         }
 
         aura(sl, enraged);
+        if (tickCount % 40 == 0 && !Costumes.isDressed(this)) Costumes.equip(this, Costumes.forVillain(kind));
 
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) return;
@@ -138,6 +147,7 @@ public class VillainEntity extends Monster {
             case HERO_KILLER -> heroKiller(sl, target, enraged);
             case BLUE_FLAME -> blueFlame(sl, target, enraged);
             case THUG -> { }
+            case ALL_FOR_ONE -> allForOne(sl, target, enraged);
         }
     }
 
@@ -315,5 +325,59 @@ public class VillainEntity extends Monster {
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false;
+    }
+
+    // ------------------------------------------------------------------ costume and All For One
+
+    @Nullable
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+                                        MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
+        Costumes.equip(this, Costumes.forVillain(kind));
+        return data;
+    }
+
+    private int afoStep = 0;
+
+    /** All For One cycles through stolen Quirks: air cannon, decay burst, shadow tendrils, then a Quirk steal. */
+    private void allForOne(ServerLevel sl, LivingEntity target, boolean enraged) {
+        if (tickCount % (enraged ? 45 : 70) != 0) return;
+        Vec3 c = position();
+        Vec3 at = target.position();
+        switch (afoStep++ % 4) {
+            case 0 -> { // Air Cannon
+                Vec3 dir = new Vec3(at.x - c.x, 0, at.z - c.z).normalize();
+                Fx.play(FxType.RING_BURST).a(c).f(6f).rgb(0x8E44AD).n(8).send(sl, c);
+                Fx.play(FxType.SHARDS).a(c.add(dir.scale(2)).add(0, 1, 0)).f(1.6f).rgb(0x8E44AD).send(sl, c);
+                for (Player p : sl.getEntitiesOfClass(Player.class, getBoundingBox().inflate(7))) {
+                    p.hurt(damageSources().mobAttack(this), 9.0f);
+                    p.push(dir.x * 2.0, 0.6, dir.z * 2.0);
+                    p.hurtMarked = true;
+                }
+            }
+            case 1 -> { // Decay burst
+                Fx.play(FxType.LIGHTNING_BURST).a(at.add(0, 1, 0)).f(3f).rgb(0x6A0DAD).n(8).send(sl, at);
+                for (Player p : sl.getEntitiesOfClass(Player.class, target.getBoundingBox().inflate(4))) {
+                    p.hurt(damageSources().mobAttack(this), 8.0f);
+                    p.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 0));
+                }
+            }
+            case 2 -> { // Shadow tendrils
+                Fx.play(FxType.SHADOW_ERUPT).a(at).f(5f).rgb(0x2C2C54).send(sl, at);
+                for (Player p : sl.getEntitiesOfClass(Player.class, target.getBoundingBox().inflate(5))) {
+                    p.hurt(damageSources().mobAttack(this), 10.0f);
+                }
+            }
+            default -> { // Quirk steal: drains stamina and heals
+                Fx.play(FxType.GATHER).a(c.add(0, 1, 0)).f(4f).rgb(0x8E44AD).n(8).send(sl, c);
+                for (Player p : sl.getEntitiesOfClass(Player.class, getBoundingBox().inflate(12))) {
+                    PlayerData d = PlayerData.get(p);
+                    if (!d.hasQuirk()) continue;
+                    heal(d.stamina * 0.2f);
+                    d.stamina = 0;
+                }
+            }
+        }
     }
 }

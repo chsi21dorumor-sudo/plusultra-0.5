@@ -2,6 +2,7 @@ package com.plusultra.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.plusultra.PlusUltra;
+import com.plusultra.client.costume.CostumeLayer;
 import com.plusultra.entity.VillainEntity;
 import com.plusultra.entity.VillainEntity.Kind;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -18,6 +19,7 @@ public class VillainRenderer extends HumanoidMobRenderer<VillainEntity, VillainM
         this.kind = kind;
         this.texture = PlusUltra.id("textures/entity/" + kind.texture + ".png");
         this.addLayer(new VillainEyesLayer(this, kind.texture));
+        this.addLayer(new CostumeLayer<>(this));
     }
 
     @Override
